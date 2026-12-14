@@ -117,7 +117,7 @@ if [ -f /opt/data/.env ]; then
     set +a
     unset SSH_PUBLIC_KEY
 fi
-export PATH="/opt/hermes/.venv/bin:$PATH"
+export PATH="/opt/data/.local/bin:/opt/hermes/.venv/bin:/opt/hermes/bin:$PATH"
 # HERMES_TUI_DIR points the TUI launcher at the prebuilt ui-tui bundle,
 # which sidesteps the runtime `npm install` in _tui_need_npm_install().
 # Without this, an SSH login shell (a fresh process tree that does NOT
@@ -147,7 +147,7 @@ if [ -f /opt/data/.env ]; then
     set +a
     unset SSH_PUBLIC_KEY
 fi
-export PATH="/opt/hermes/.venv/bin:$PATH"
+export PATH="/opt/data/.local/bin:/opt/hermes/.venv/bin:/opt/hermes/bin:$PATH"
 export HERMES_TUI_DIR=/opt/hermes/ui-tui
 export npm_config_cache=/tmp/.npm-cache
 if [ -d /run/s6/container_environment ]; then
