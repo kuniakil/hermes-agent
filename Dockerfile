@@ -190,6 +190,16 @@ RUN set -eu; \
 # updated.
 COPY --chmod=0755 docker/tini-shim.sh /usr/bin/tini
 
+# Custom layer (kuniakil): sshd hardening drop-in. Debian's stock
+# sshd_config leaves PasswordAuthentication commented out, so sshd defaults
+# to password auth and Hermes' startup security audit warns on every boot.
+# Our SSH access is key-only (stage2-hook.sh writes authorized_keys from
+# SSH_PUBLIC_KEY; the hermes account's password is locked), so this only
+# closes the brute-force surface and silences the warning. sshd_config
+# includes /etc/ssh/sshd_config.d/*.conf on line 12, ahead of its own
+# directives, so these values take precedence.
+COPY --chmod=0644 docker/sshd-hermes-hardening.conf /etc/ssh/sshd_config.d/99-hermes-hardening.conf
+
 # Non-root user for runtime; UID can be overridden via HERMES_UID at runtime.
 # stage2-hook.sh reads the build UID from /etc/hermes/build-uid: a restarted
 # container keeps its remapped /etc/passwd, which no longer shows it.
