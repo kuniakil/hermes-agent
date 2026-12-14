@@ -117,7 +117,6 @@ if [ -f /opt/data/.env ]; then
     set +a
     unset SSH_PUBLIC_KEY
 fi
-export PATH="/opt/data/.local/bin:/opt/hermes/.venv/bin:/opt/hermes/bin:$PATH"
 # HERMES_TUI_DIR points the TUI launcher at the prebuilt ui-tui bundle,
 # which sidesteps the runtime `npm install` in _tui_need_npm_install().
 # Without this, an SSH login shell (a fresh process tree that does NOT
@@ -136,6 +135,10 @@ if [ -d /run/s6/container_environment ]; then
     done
     unset _env_f _env_key _env_val
 fi
+# PATH MUST come after the s6 container_environment loop above: that loop
+# exports PATH from /run/s6/container_environment/PATH (the container's own
+# PATH), which would clobber our prefix if it ran later.
+export PATH="/opt/data/.local/bin:/opt/hermes/.venv/bin:/opt/hermes/bin:$PATH"
 EOF
     chown hermes:hermes "$HERMES_HOME/.bashrc"
 
@@ -147,7 +150,6 @@ if [ -f /opt/data/.env ]; then
     set +a
     unset SSH_PUBLIC_KEY
 fi
-export PATH="/opt/data/.local/bin:/opt/hermes/.venv/bin:/opt/hermes/bin:$PATH"
 export HERMES_TUI_DIR=/opt/hermes/ui-tui
 export npm_config_cache=/tmp/.npm-cache
 if [ -d /run/s6/container_environment ]; then
@@ -159,6 +161,10 @@ if [ -d /run/s6/container_environment ]; then
     done
     unset _env_f _env_key _env_val
 fi
+# PATH MUST come after the s6 container_environment loop above: that loop
+# exports PATH from /run/s6/container_environment/PATH (the container's own
+# PATH), which would clobber our prefix if it ran later.
+export PATH="/opt/data/.local/bin:/opt/hermes/.venv/bin:/opt/hermes/bin:$PATH"
 EOF
     chown hermes:hermes "$HERMES_HOME/.profile"
 
